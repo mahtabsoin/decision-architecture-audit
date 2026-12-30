@@ -2,26 +2,26 @@
 
 An open-source agent skill (`SKILL.md`) for auditing human-in-the-loop workflows and eliminating the human decision bottleneck in parallel agentic systems.
 
-Chat conflates execution logs, artifacts, and human decisions into one blocking stream. This skill walks through your codebase or product workflow, sorts every human touchpoint into **Four Moves** (`Act`, `Show`, `Bound`, `Escalate`) and **15 alternatives to synchronous stop-and-ask**, assigns policy-level accountability, checks for approval fatigue and the Oversight Paradox, and outputs a concrete non-chat Decision Router blueprint.
+Chat conflates execution logs, artifacts, and human decisions into one blocking stream. This skill walks through your codebase or product workflow, sorts every human touchpoint into **Four Moves** (`Act`, `Show`, `Bound`, `Escalate`) and **16 decision patterns** (chat gives you one of them, stop and ask), assigns policy-level accountability, checks for approval fatigue and the Oversight Paradox, and outputs a concrete non-chat Decision Router blueprint.
 
 ![Why chat fails parallel agents](assets/fig01_chat_vs_planes.png)
 
-## The Four Moves
+## 16 Patterns, Four Moves
 
-![Four moves for agent decisions](assets/fig02_four_moves_matrix.png)
+![16 ways to decide with agents](assets/fig02_sixteen_patterns.png)
 
 | Move | Reversibility × Clarity | Example |
 |---|---|---|
 | **1. Act** | Reversible × Clear rules | Keep the v1 fallback. Undo any time. |
-| **2. Show** | Reversible × Fuzzy taste | Pick from three pricing tables. |
+| **2. Show** | Reversible × Judgment call | Pick from three pricing tables. |
 | **3. Bound** | Irreversible × Clear rules | Email 10 accounts before 180. |
-| **4. Escalate** | Irreversible × Fuzzy taste | Shut off v1 API for customers. |
+| **4. Escalate** | Irreversible × Judgment call | Shut off v1 API for customers. |
 
 ## How Decisions Evolve & Who Owns Them
 
-![How decisions move as models improve](assets/fig03_evolution_and_control.png)
+![Better models move decisions up](assets/fig03_decisions_move_up.png)
 
-![Who owns an unasked decision?](assets/fig04_accountability_shift.png)
+![Who owns a call nobody asked about?](assets/fig04_who_owns_it.png)
 
 ## How to Use the Skill
 

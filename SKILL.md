@@ -1,6 +1,6 @@
 ---
 name: decision-architecture-audit
-description: Audit any agentic product, workflow, or multi-agent system to eliminate human decision bottlenecks. Runs a structured diagnostic interview (and optional codebase/workflow scan), classifies every human touchpoint across the Four Moves (Act, Show, Bound, Escalate) and 15 alternatives to stop-and-ask, assigns policy-level accountability, flags approval-fatigue and Oversight Paradox traps, and outputs a concrete Decision Router and non-chat UI specification.
+description: Audit any agentic product, workflow, or multi-agent system to eliminate human decision bottlenecks. Runs a structured diagnostic interview (and optional codebase/workflow scan), classifies every human touchpoint across the Four Moves (Act, Show, Bound, Escalate) and 16 decision patterns, assigns policy-level accountability, flags approval-fatigue and Oversight Paradox traps, and outputs a concrete Decision Router and non-chat UI specification.
 ---
 
 # Decision Architecture Audit
@@ -10,7 +10,7 @@ Use this skill when a user wants to design, audit, or improve human-in-the-loop 
 ## Core Mental Model
 
 - **Chat conflates three planes:** execution logs, artifacts, and human decisions. Separate them.
-- **Asymmetry:** compute is cheap and parallel; human attention is scarce, bursty, and sequential. In Iqbal and Horvitz's field study (CHI 2007), alerts pulled workers away for 8 to 9.5 minutes on average, followed by another 10 to 15 minutes to resume focused work.
+- **Asymmetry:** compute is cheap and parallel; human attention is scarce, bursty, and sequential. In Iqbal and Horvitz's field study (CHI 2007), alerts pulled workers away for 8 to 9.5 minutes on average, followed by another 11 to 16.5 minutes to resume the original task.
 - **Two-Layer Router Rule:** deterministic rules set the stakes and hard ceilings; model confidence only routes inside those rules. Interrupt a human only when expected error cost exceeds interruption cost, accounting for waiting cost and whether human input actually beats the default.
 - **Accountability Shift:** accountability does not vanish when agents act autonomously; it moves from the individual action to the policy envelope and its author.
 - **Goal:** live in the High Automation + High Human Control quadrant (Shneiderman), avoiding passive rubber-stamping (Bainbridge's Oversight Paradox).
@@ -34,10 +34,10 @@ If a codebase, workflow diagram, or product spec exists in the workspace, inspec
 
 For each decision point from Step 1, evaluate:
 - **Reversibility:** Reversible (easy to undo / Type 2 door) vs. Irreversible (high blast radius / Type 1 door)
-- **Clarity:** Clear rules (specifiable upfront) vs. Fuzzy taste (trade-offs, emergent ambiguity)
+- **Clarity:** Clear rules (specifiable upfront) vs. Judgment call (trade-offs, emergent ambiguity)
 - **Delay Cost & Human Edge:** How costly is waiting, and does asking the human meaningfully outperform the agent's default?
 
-Assign each decision to one of the **Four Moves**, then pick the right pattern from the **15 alternatives to synchronous stop-and-ask**:
+Assign each decision to one of the **Four Moves**, then pick the right pattern from the **16 decision patterns**:
 
 ### Move 1: Act (Reversible × Clear Rules)
 1. **Optimistic execution + checkpointed rewind:** act on default, log in an Assumptions Ledger, allow 1-click rewind.
@@ -46,7 +46,7 @@ Assign each decision to one of the **Four Moves**, then pick the right pattern f
 4. **Shadow mode & earned autonomy:** run silently alongside humans; graduate to auto-approve once agreement hits target (e.g., 95% over 50 runs).
 5. **Statistical audit sampling + circuit breakers:** auto-run 100%, deeply QA a random 5% + anomalies; trip a circuit breaker back to gating if override rates spike.
 
-### Move 2: Show (Reversible × Fuzzy Taste)
+### Move 2: Show (Reversible × Judgment Call)
 6. **Speculative branching:** generate 2 to 3 concrete variants in parallel; convert specification into recognition.
 7. **Progressive commitment (cheap proxies):** approve a low-fidelity outline, wireframe, dry-run diff, or 3-row sample before full compute.
 8. **Continuous live steering:** shared canvas, pins, or constraint sliders with zero modal gates.
@@ -58,11 +58,11 @@ Assign each decision to one of the **Four Moves**, then pick the right pattern f
 12. **Canary / staged rollout:** execute on a 1% slice, inspect real-world telemetry, then approve scaling up.
 13. **Adversarial critic filtering:** an independent policy/domain critic screens worker output; escalate to a human only on disagreement.
 
-### Move 4: Escalate (Irreversible × Fuzzy Taste)
+### Move 4: Escalate (Irreversible × Judgment Call)
 14. **Out-of-order execution + batched decision inbox:** park only the blocked dependency; clear structured contrast cards in short batches.
 15. **Multi-human role & quorum routing:** route by authority/RACI, on-call availability, or four-eyes quorum.
 
-*(Reserve synchronous linear stop-and-ask strictly as a rare fallback for atomic, high-stakes ambiguity where nothing else can proceed safely.)*
+16. **Stop and ask:** the agent halts and waits. This is the one chat gives you. Reserve it for rare, atomic, high-stakes ambiguity where nothing else can proceed safely.
 
 ---
 
