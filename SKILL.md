@@ -1,6 +1,6 @@
 ---
 name: decision-architecture-audit
-description: Audit any agentic product, workflow, or multi-agent system to eliminate human decision bottlenecks. Runs a structured diagnostic interview (and optional codebase/workflow scan), classifies every human touchpoint across the Four Moves (Act, Show, Bound, Escalate) and 16 decision patterns, assigns policy-level accountability, flags approval-fatigue and Oversight Paradox traps, and outputs a concrete Decision Router and non-chat UI specification.
+description: Audit any agentic product, workflow, or multi-agent system to eliminate human decision bottlenecks. Runs a structured diagnostic interview (and optional codebase/workflow scan), sorts every human touchpoint across the Four Moves (Act, Show, Bound, Escalate) and 16 decision patterns, assigns policy-level accountability, flags approval-fatigue and Oversight Paradox traps, and outputs a concrete Decision Router and non-chat UI specification.
 ---
 
 # Decision Architecture Audit
@@ -30,39 +30,38 @@ If a codebase, workflow diagram, or product spec exists in the workspace, inspec
 
 ---
 
-## Step 2: Sort Every Decision Into the Four Moves
+## Step 2: Sort Every Decision Into the Four Moves and 16 Patterns
 
 For each decision point from Step 1, evaluate:
-- **Reversibility:** Reversible (easy to undo / Type 2 door) vs. Irreversible (high blast radius / Type 1 door)
-- **Clarity:** Clear rules (specifiable upfront) vs. Judgment call (trade-offs, emergent ambiguity)
+- **Reversibility:** Easy to undo (two-way door) vs. Hard to undo (one-way door)
+- **Clarity:** Clear rules (can write the rule upfront) vs. Judgment call (you know it when you see it)
 - **Delay Cost & Human Edge:** How costly is waiting, and does asking the human meaningfully outperform the agent's default?
 
-Assign each decision to one of the **Four Moves**, then pick the right pattern from the **16 decision patterns**:
+Assign each decision to one of the **Four Moves**, then pick the right pattern from the **16 ways to decide**:
 
-### Move 1: Act (Reversible × Clear Rules)
-1. **Optimistic execution + checkpointed rewind:** act on default, log in an Assumptions Ledger, allow 1-click rewind.
-2. **Policy envelopes & risk budgets:** approve upfront rules and spend/scope limits; escalate only on boundary crossings.
-3. **Learned precedent:** compile overrides into visible preference memory (`[Override]` inline).
-4. **Shadow mode & earned autonomy:** run silently alongside humans; graduate to auto-approve once agreement hits target (e.g., 95% over 50 runs).
-5. **Statistical audit sampling + circuit breakers:** auto-run 100%, deeply QA a random 5% + anomalies; trip a circuit breaker back to gating if override rates spike.
+### Move 1: Act (Easy to undo × Clear rules)
+1. **Act, then rewind:** take the best default, log the assumption to an Assumptions Ledger, and keep running; rewind to a checkpoint if a human disagrees.
+2. **Policy envelope:** sign upfront limits (spend, scope, allowed tools); escalate only when crossing a boundary.
+3. **Learned precedent:** compile past overrides into visible preference memory ("Chose X based on your last 4 approvals. Override?").
+4. **Shadow mode:** log what the agent would have done alongside a human; graduate to autonomous execution once agreement clears target (e.g., 95% over 50 runs).
+5. **Audit sampling:** auto-run 100%, deeply QA a random 5% sample plus anomalies; trip a circuit breaker back to approvals if disagreement spikes.
 
-### Move 2: Show (Reversible × Judgment Call)
-6. **Speculative branching:** generate 2 to 3 concrete variants in parallel; convert specification into recognition.
-7. **Progressive commitment (cheap proxies):** approve a low-fidelity outline, wireframe, dry-run diff, or 3-row sample before full compute.
-8. **Continuous live steering:** shared canvas, pins, or constraint sliders with zero modal gates.
-9. **Granular partial approval:** hunk-level accept/edit so safe items execute immediately while only contested items pause.
+### Move 2: Show (Easy to undo × Judgment call)
+6. **Parallel variants:** generate 2 or 3 real options in parallel so the human picks by recognition instead of describing in the abstract.
+7. **Cheap proxy:** approve a low-fidelity version first (5-line outline, wireframe, dry-run diff, or 3 rows out of 10,000) before full compute.
+8. **Live steering:** skip modal approval gates; let the human adjust live constraints on a shared canvas while the agent adapts mid-flight.
+9. **Partial approval:** accept safe hunks in a multi-step plan, edit a couple inline, and park only the contested piece.
 
-### Move 3: Bound (Irreversible × Clear Rules)
-10. **Upfront pre-flight contract:** lock hard constraints upfront (warn against stated-vs-revealed preference drift for taste choices).
-11. **Timed veto (silence-as-consent):** announce action with a countdown window before commit (only if operator alert delivery is reliable).
-12. **Canary / staged rollout:** execute on a 1% slice, inspect real-world telemetry, then approve scaling up.
-13. **Adversarial critic filtering:** an independent policy/domain critic screens worker output; escalate to a human only on disagreement.
+### Move 3: Bound (Hard to undo × Clear rules)
+10. **Pre-flight contract:** lock hard constraints upfront (budget, audience, allowed tools) so the agent runs uninterrupted to completion.
+11. **Timed veto:** announce an action with a bounded countdown window before commit (only if alert delivery is reliable).
+12. **Canary rollout:** execute on a small real slice first (e.g., 10 real accounts out of 180), inspect results, then approve scaling up.
+13. **Critic check:** an independent policy or domain agent (Security, Legal, HSE, Brand) reviews the plan; page a human only when worker and critic disagree.
 
-### Move 4: Escalate (Irreversible × Judgment Call)
-14. **Out-of-order execution + batched decision inbox:** park only the blocked dependency; clear structured contrast cards in short batches.
-15. **Multi-human role & quorum routing:** route by authority/RACI, on-call availability, or four-eyes quorum.
-
-16. **Stop and ask:** the agent halts and waits. This is the one chat gives you. Reserve it for rare, atomic, high-stakes ambiguity where nothing else can proceed safely.
+### Move 4: Escalate (Hard to undo × Judgment call)
+14. **Decision inbox:** pull decisions out of chat into one structured queue; park only the blocked piece while other agents continue.
+15. **Role routing:** route each call to the person with authority (Security, Finance, HSE) or require a two-person quorum for critical commits.
+16. **Stop and ask:** the agent halts and waits. Chat gives you only this one; reserve it for rare, one-way, atomic calls where nothing else can safely proceed.
 
 ---
 
@@ -73,7 +72,7 @@ Audit the proposed design for six failure modes:
 - **Uncalibrated Self-Routing:** Is the model deciding its own blast radius without deterministic policy ceilings?
 - **Orphaned Accountability:** Does every `Act` rule have a named human policy owner?
 - **Approval Fatigue & Oversight Paradox (Bainbridge):** Are high-stakes prompts passive *"Looks good? [Approve]"* confirmations instead of contrast-first cards (options, trade-offs, diffs)?
-- **Stated-vs-Revealed Drift:** Is Upfront Pre-Flight being misapplied to taste/aesthetic choices that belong in `Show`?
+- **Stated-vs-Revealed Drift:** Is Pre-flight contract being misapplied to judgment/taste calls that belong in `Show`?
 - **Silent Single-Point Stall:** Can one busy or offline human freeze an entire multi-team workflow?
 
 ---
@@ -89,5 +88,5 @@ Deliver a concise, actionable blueprint containing:
    - **Execution Canvas** (live state, artifacts, tacit context)
    - **Assumptions Ledger** (optimistic actions logged here + rewind granularity)
    - **Decision Inbox** (exact fields on a contrast-first Decision Card)
-4. **Decision Quality Metrics:** How the team will verify decisions got *better*, not just faster (reversal/override rate, post-decision incident rate, ratio of time spent on judgment vs. context digging).
-5. **Autonomy Graduation Roadmap:** Day 1 (Shadow Mode + Policy Envelopes) -> Month 3 (Earned Autonomy + Learned Precedent + Sampling).
+4. **Decision Quality Metrics:** How the team will verify decisions got *better*, not just faster (reversal rate, escaped mistakes by move, judgment vs. hunting ratio).
+5. **Autonomy Graduation Roadmap:** Day 1 (Shadow mode + Policy envelope) -> Month 3 (Earned autonomy + Learned precedent + Audit sampling).
